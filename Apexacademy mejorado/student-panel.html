@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Alumno - Academia Virtual Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-extended.css">
+</head>
+<body class="panel-body">
+    <div id="loginStudent" class="login-container">
+        <div class="login-box">
+            <h1>🎓 Panel del Alumno</h1>
+            <p>Academia Virtual Pro</p>
+
+            <form id="formStudent" onsubmit="loginStudent(event)">
+                <div class="form-group">
+                    <label>👤 Usuario:</label>
+                    <input type="text" id="userStudent" required>
+                </div>
+                <div class="form-group">
+                    <label>🔑 Contraseña:</label>
+                    
+
+<div class="password-field">
+                        <input type="password" id="passStudent" required>
+                        <button type="button" class="eye-btn" onclick="togglePassword('passStudent')">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-login">🚀 Ingresar</button>
+            </form>
+
+            <p class="login-hint">¿No tienes cuenta? Pide a tu profesor que te cree una.</p>
+        </div>
+    </div>
+
+    <div id="dashboardStudent" class="dashboard" style="display:none;">
+        <header class="dashboard-header">
+            <h1>👨‍🎓 Mi Panel</h1>
+            <button class="btn-logout" onclick="logoutStudent()">🚪 Salir</button>
+        </header>
+
+        <div class="dashboard-main">
+            <aside class="sidebar">
+                <button class="sidebar-btn active" onclick="showStudentTab('tareas')">📋 Mis Tareas</button>
+                <button class="sidebar-btn" onclick="showStudentTab('coins')">🪙 Apex Coins</button>
+                
+                
+
+<button class="sidebar-btn" onclick="showStudentTab('tienda')">🏪 Tienda</button>
+                <button class="sidebar-btn" onclick="showStudentTab('clases')">🎓 Mis Clases</button>
+                <button class="sidebar-btn" onclick="showStudentTab('ranking')">🏆 Ranking</button>
+                <button class="sidebar-btn" onclick="showStudentTab('perfil')">👤 Mi Perfil</button>
+                <button class="sidebar-btn" onclick="showStudentTab('horario')">📅 Mi Horario</button>
+            </aside>
+
+            <main class="dashboard-content">
+                <!-- TAREAS -->
+                <section id="tab-tareas" class="tab-content active">
+                    <h2>📋 Mis Tareas Pendientes</h2>
+                    <div id="tareasUrgentes" class="urgent-section"></div>
+                    <div id="todasTareas" class="all-tasks"></div>
+
+                    <div class="submit-section">
+                        <h3>📤 Enviar Tarea</h3>
+                        <form onsubmit="enviarTarea(event)">
+                            <div class="form-group">
+                                <label>Selecciona la Tarea:</label>
+                                <select id="taskToSubmit" required></select>
+                            </div>
+                            <div class="form-group">
+                                
+                
+
+<label>Tu Respuesta (Link o Descripción):</label>
+                                <textarea id="taskResponse" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">✅ Enviar Respuesta</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- COINS -->
+                <section id="tab-coins" class="tab-content">
+                    <h2>🪙 Mis Apex Coins</h2>
+                    <div class="coins-display">
+                        <div class="coins-card-main">
+                            <h3>Saldo Disponible</h3>
+                            <p class="coins-amount" id="coinsAmount">0</p>
+                            <p class="coins-icon">🪙</p>
+                        </div>
+                        <div class="coins-stats">
+                            <div class="stat-box">
+                                <span class="stat-label">Ganados</span>
+                                <span id="coinsEarned" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Canjeados</span>
+                                <span id="coinsRedeemed" class="stat-value">0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Racha</span>
+                                <span id="coinsStreak" class="stat-value">5 días</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TIENDA -->
+                <section id="tab-tienda" class="tab-content">
+                    <h2>🏪 Tienda Apex</h2>
+                    <div id="tiendaProducts" class="products-grid"></div>
+                </section>
+
+                <!-- CLASES -->
+                <section id="tab-clases" class="tab-content">
+                    <h2>🎓 Mis Links de Clases</h2>
+                    <div id="miClases" class="classes-grid"></div>
+                </section>
+
+                <!-- RANKING -->
+                <section id="tab-ranking" class="tab-content">
+                    <h2>🏆 Tabla de Posiciones</h2>
+                    <p>Ranking de alumnos por Apex Coins:</p>
+                    <div id="rankingTable" class="ranking-table"></div>
+                </section>
+
+                <!-- PERFIL -->
+                <section id="tab-perfil" class="tab-content">
+                    <h2>👤 Personalizar Mi Perfil</h2>
+                    <div class="profile-section">
+                        <div class="avatar-section">
+                            <div class="avatar" id="avatarDisplay">👨‍🎓</div>
+                            <h3 id="profileName">Nombre</h3>
+                        </div>
+                        <div class="customization-section">
+                            <h3>Personalización</h3>
+                            <div class="options-group">
+                                <label>Ropa:</label>
+                                <div class="options-grid">
+                                    <button onclick="selectCustom('ropa', '👔')">👔</button>
+                                    <button onclick="selectCustom('ropa', '👗')">👗</button>
+                                    <button onclick="selectCustom('ropa', '🧥')">🧥</button>
+                                    <button onclick="selectCustom('ropa', '👞')">👞</button>
+                                </div>
+                            </div>
+                            <div class="options-group">
+                                <label>Peinado:</label>
+                                <div class="options-grid">
+                                    <button onclick="selectCustom('hair', '💇')">💇</button>
+                                    <button onclick="selectCustom('hair', '💆')">💆</button>
+                                    
+                
+
+<button onclick="selectCustom('hair', '🧔')">🧔</button>
+                                </div>
+                            </div>
+                            <div class="options-group">
+                                <label>Medallas:</label>
+                                <div class="options-grid">
+                                    <button onclick="selectCustom('medal', '🥇')">🥇</button>
+                                    <button onclick="selectCustom('medal', '🥈')">🥈</button>
+                                    <button onclick="selectCustom('medal', '🥉')">🥉</button>
+                                    <button onclick="selectCustom('medal', '🏅')">🏅</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HORARIO -->
+                <section id="tab-horario" class="tab-content">
+                    <h2>📅 Mi Horario de Clases</h2>
+                    <div id="schedule" class="schedule-grid"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- TEMA TOGGLE -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+
+    <!-- SCRIPTS -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="notifications.js"></script>
+    
+    
+
+<script src="analytics.js"></script>
+
+    <script>
+        let alumnoActual = null;
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('academia_theme', isDark ? 'dark' : 'light');
+            document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function loginStudent(e) {
+            e.preventDefault();
+            const user = document.getElementById('userStudent').value;
+            const pass = document.getElementById('passStudent').value;
+
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const alumno = alumnos.find(a => a.usuario === user && a.password === pass);
+
+            if (alumno) {
+                alumnoActual = alumno;
+                document.getElementById('loginStudent').style.display = 'none';
+                document.getElementById('dashboardStudent').style.display = 'flex';
+                notificationSystem.add('¡Bienvenido!', `${alumno.nombre}`, 'success');
+                analytics.logEvent('student_login', { estudiante: user });
+                cargarDashboardAlumno();
+            } else {
+                notificationSystem.add('Error', 'Credenciales inválidas', 'error');
+                analytics.logEvent('student_login_failed', { intento: user });
+            }
+        }
+
+        function logoutStudent() {
+            if (confirm('¿Estás seguro de que deseas salir?')) {
+                alumnoActual = null;
+                document.getElementById('loginStudent').style.display = 'flex';
+                document.getElementById('dashboardStudent').style.display = 'none';
+                document.getElementById('formStudent').reset();
+                notificationSystem.add('Sesión cerrada', 'Adiós', 'info');
+            }
+        }
+
+        function showStudentTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function cargarDashboardAlumno() {
+            document.getElementById('profileName').textContent = alumnoActual.nombre;
+            document.getElementById('coinsAmount').textContent = alumnoActual.coins;
+
+            cargarTareasAlumno();
+            cargarTiendaAlumno();
+            cargarClasesAlumno();
+            cargarRanking();
+            cargarHorarioAlumno();
+        }
+
+        function cargarTareasAlumno() {
+            const tareas = JSON.parse(localStorage.getItem('tareas')) || [];
+            const urgentes = document.getElementById('tareasUrgentes');
+            const todas = document.getElementById('todasTareas');
+            const select = document.getElementById('taskToSubmit');
+
+            urgentes.innerHTML = '<h3>⚠️ Próximas a Cumplir</h3>';
+            todas.innerHTML = '<h3>Todas mis Tareas</h3>';
+            select.innerHTML = '';
+
+            tareas.forEach(t => {
+                const option = document.createElement('option');
+                option.value = t.id;
+                option.textContent = t.titulo;
+                select.appendChild(option);
+
+                const div = document.createElement('div');
+                div.className = 'task-card';
+                div.innerHTML = `
+                    <h4>${t.titulo}</h4>
+                    <p>${t.descripcion}</p>
+                    <p><strong>⏱️ Plazo:</strong> ${t.dias} días</p>
+                    ${t.link ? `<a href="${t.link}" target="_blank" style="color: #0066CC;">📎 Ver Recurso</a>` : ''}
+                `;
+
+                if (t.dias <= 2) {
+                    urgentes.appendChild(div.cloneNode(true));
+                }
+                todas.appendChild(div);
+            });
+        }
+
+        function enviarTarea(e) {
+            e.preventDefault();
+            alumnoActual.coins += 25;
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const index = alumnos.findIndex(a => a.id === alumnoActual.id);
+            if (index >= 0) {
+                alumnos[index] = alumnoActual;
+                localStorage.setItem('alumnos', JSON.stringify(alumnos));
+            }
+
+            notificationSystem.add('✅ Tarea enviada', '+25 Apex Coins', 'success');
+            analytics.logEvent('task_submitted', { estudiante: alumnoActual.id, coins: 25 });
+            document.getElementById('coinsAmount').textContent = alumnoActual.coins;
+            e.target.reset();
+        }
+
+        function cargarTiendaAlumno() {
+            const productos = JSON.parse(localStorage.getItem('productos')) || [];
+            const container = document.getElementById('tiendaProducts');
+            container.innerHTML = '';
+
+            if (productos.length === 0) {
+                container.innerHTML = '<p style="grid-column: span 100%; text-align: center; color: #999;">No hay productos disponibles</p>';
+                return;
+            }
+
+            productos.forEach(p => {
+                const canAfford = alumnoActual.coins >= p.precio;
+                const div = document.createElement('div');
+                div.className = `product-shop ${!canAfford ? 'locked' : ''}`;
+                div.innerHTML = `
+                    <span class="product-icon-large">${p.icono}</span>
+                    <h4>${p.nombre}</h4>
+                    <p>${p.descripcion}</p>
+                    <p class="product-price">${p.precio} 🪙</p>
+                    <button ${!canAfford ? 'disabled' : ''} onclick="canjearProducto(${p.id}, ${p.precio})">
+                        ${canAfford ? '✅ Canjear' : '❌ No tienes coins'}
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function canjearProducto(id, precio) {
+            if (alumnoActual.coins >= precio) {
+                alumnoActual.coins -= precio;
+                const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+                const index = alumnos.findIndex(a => a.id === alumnoActual.id);
+                if (index >= 0) {
+                    alumnos[index] = alumnoActual;
+                    localStorage.setItem('alumnos', JSON.stringify(alumnos));
+                }
+                notificationSystem.add('🎉 ¡Producto canjeado!', 'El profesor te lo entregará pronto', 'success');
+                analytics.logEvent('product_redeemed', { estudiante: alumnoActual.id, coins: precio });
+                document.getElementById('coinsAmount').textContent = alumnoActual.coins;
+                cargarTiendaAlumno();
+            }
+        }
+
+        function cargarClasesAlumno() {
+            const horarios = JSON.parse(localStorage.getItem('horarios')) || [];
+            const container = document.getElementById('miClases');
+            container.innerHTML = '';
+
+            const misClases = horarios.filter(h => h.plan === alumnoActual.plan);
+
+            if (misClases.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: span 100%; text-align: center; padding: 3rem; color: #999;">
+                        <h3>📂 No tienes clases programadas aún</h3>
+                        <p>El profesor pronto agregará clases para el plan <strong>${alumnoActual.plan}</strong></p>
+                    </div>
+                `;
+                return;
+            }
+
+            misClases.forEach(h => {
+                const div = document.createElement('div');
+                div.className = 'class-card-student';
+                div.innerHTML = `
+                    <h4>${h.materia === 'ajedrez' ? '♔ Ajedrez' : '∑ Matemática'}</h4>
+                    <p>${h.dia.toUpperCase()} • ${h.hora}</p>
+                    <p><span style="background: #FFD700; color: #0066CC; padding: 0.3rem 0.8rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">${h.plan}</span></p>
+                    <a href="${h.link}" target="_blank" class="btn-primary">🎥 Acceder a Clase</a>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function cargarRanking() {
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const sorted = [...alumnos].sort((a, b) => b.coins - a.coins);
+            const container = document.getElementById('rankingTable');
+            container.innerHTML = '';
+
+            sorted.forEach((a, i) => {
+                const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+                const div = document.createElement('div');
+                div.className = `ranking-row ${a.id === alumnoActual.id ? 'current' : ''}`;
+                div.innerHTML = `
+                    <span class="rank-pos">${medal}</span>
+                    <span class="rank-name">${a.nombre}</span>
+                    <span class="rank-coins">${a.coins} 🪙</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function selectCustom(tipo, emoji) {
+            notificationSystem.add(`✅ Actualizado`, `${tipo}: ${emoji}`, 'success');
+        }
+
+        function cargarHorarioAlumno() {
+            const horarios = JSON.parse(localStorage.getItem('horarios')) || [];
+            const misHorarios = horarios.filter(h => h.plan === alumnoActual.plan);
+
+            const container = document.getElementById('schedule');
+            container.innerHTML = '';
+
+            const dias = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
+
+            dias.forEach(dia => {
+                const horarioDelDia = misHorarios.find(h => h.dia === dia);
+
+                const div = document.createElement('div');
+                div.className = 'schedule-day';
+
+                if (horarioDelDia) {
+                    div.innerHTML = `
+                        <h4>${dia.toUpperCase()}</h4>
+                        <p style="font-size: 1.1rem; font-weight: bold; color: #0066CC;">
+                            ${horarioDelDia.materia === 'ajedrez' ? '♔ Ajedrez' : '∑ Matemática'}
+                        </p>
+                        <p style="font-size: 1rem; margin-bottom: 1rem;">
+                            ⏰ ${horarioDelDia.hora}
+                        </p>
+                        <a href="${horarioDelDia.link}" target="_blank" style="
+                            background: #0066CC;
+                            color: white;
+                            padding: 0.5rem 1rem;
+                            border-radius: 6px;
+                            text-decoration: none;
+                            font-weight: bold;
+                            display: inline-block;
+                        ">🎥 Ir a la clase</a>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <h4>${dia.toUpperCase()}</h4>
+                        <p style="color: #999;">Sin clases hoy</p>
+                    `;
+                }
+
+                container.appendChild(div);
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('academia_theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        });
+    </script>
+</body>
+</html>

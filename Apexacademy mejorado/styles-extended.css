@@ -1,0 +1,195 @@
+/* ============================================
+   DARK MODE Y ESTILOS MEJORADOS
+   ============================================ */
+
+:root {
+    --azul: #0066CC;
+    --azul-oscuro: #0052A3;
+    --dorado: #FFD700;
+    --blanco: #FFFFFF;
+    --gris: #F5F5F5;
+    --gris-oscuro: #2D2D2D;
+    --rojo: #F44336;
+    --verde: #4CAF50;
+    --amarillo: #FFC107;
+    --transparente: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   DARK MODE
+   ============================================ */
+
+body.dark-mode {
+    background-color: var(--gris-oscuro);
+    color: #E0E0E0;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .dashboard-header {
+    background: linear-gradient(135deg, #1A1A1A 0%, #0F0F0F 100%);
+}
+
+body.dark-mode .login-box,
+body.dark-mode .sidebar,
+body.dark-mode .teacher-form,
+body.dark-mode .tasks-list,
+body.dark-mode .plan-card,
+body.dark-mode .apex-card,
+body.dark-mode .progress-card,
+body.dark-mode .stat-card {
+    background: #1E1E1E;
+    border-color: #333;
+    color: #E0E0E0;
+}
+
+body.dark-mode .sidebar-btn {
+    color: #B0B0B0;
+}
+
+body.dark-mode .sidebar-btn:hover {
+    background: #2D2D2D;
+    color: var(--dorado);
+}
+
+body.dark-mode .sidebar-btn.active {
+    background: #0066CC;
+    color: white;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background: #2D2D2D;
+    color: #E0E0E0;
+    border-color: #444;
+}
+
+body.dark-mode .form-group input:focus {
+    border-color: var(--dorado);
+}
+
+body.dark-mode .day-cell {
+    background: #2D2D2D;
+    border-color: #444;
+}
+
+body.dark-mode .day-cell:hover {
+    background: #0066CC;
+}
+
+body.dark-mode .calendar-container,
+body.dark-mode .schedule-form {
+    background: #1E1E1E;
+    color: #E0E0E0;
+}
+
+/* ============================================
+   SWITCH DARK MODE
+   ============================================ */
+
+.theme-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--dorado);
+    color: var(--azul);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   TARJETA DE ESTADÍSTICAS
+   ============================================ */
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================
+   TARJETA DE PROGRESO
+   ============================================ */
+
+.progress-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.progress-header h3 {
+    color: var(--azul);
+    margin: 0;
+}
+
+.progress-bar {
+    height: 24px;
+    background: #E0E0E0;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--azul) 0%, var(--dorado) 100%);
+    border-radius: 12px;
+    transition: width 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.8rem;
+    min-width: 0;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+    .theme-toggle {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+        bottom: 10px;
+        right: 10px;
+    }
+
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .progress-bar {
+        height: 20px;
+    }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Virtual - Disciplina, Liderazgo y Responsabilidad</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">♔ ∑ Academia Virtual PRO</div>
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#planes">Planes</a>
+                <a href="#apex">Apex Coins</a>
+                <a href="teacher-panel.html">👨‍🏫 Profesor</a>
+                <a href="student-panel.html">👨‍🎓 Alumno</a>
+                <a href="padres-panel.html">👨‍👩‍👧‍👦 Papás</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN HERO -->
+    <section class="hero" id="inicio">
+        <h1>Academia Virtual</h1>
+        <h2 class="lema-title">Disciplina • Liderazgo • Responsabilidad</h2>
+        <div class="lema-container">
+            <div class="lema-box">
+                <h3>📚 Disciplina</h3>
+                <p>Base del éxito académico</p>
+            </div>
+            <div class="lema-box">
+                <h3>👑 Liderazgo</h3>
+                <p>Desarrollo de habilidades directivas</p>
+            </div>
+            <div class="lema-box">
+                <h3>⚖️ Responsabilidad</h3>
+                <p>Compromiso con tu futuro</p>
+            </div>
+        </div>
+        <p class="hero-subtitle">Clases de Ajedrez ♔ y Matemática ∑ en Línea</p>
+    </section>
+
+    <!-- SECCIÓN PLANES -->
+    <section class="planes" id="planes">
+        <h2>Nuestros Planes de Entrenamiento</h2>
+        <div class="planes-grid">
+            <!-- PLAN BÁSICO -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>Plan Básico</h3>
+                    <span class="badge">Iniciantes</span>
+                </div>
+                <div class="plan-body">
+                    <div class="price-section">
+                        <span class="original-price">S/. 159</span>
+                        <span class="discount-tag">-25%</span>
+                    </div>
+                    <p class="final-price">S/. 119.25/mes</p>
+                    <p class="first-month">📌 Precio especial primer mes</p>
+                    <ul class="features-list">
+                        <li>✓ 2 Clases de Ajedrez/semana</li>
+                        <li>✓ 1 Clase de Matemática/semana</li>
+                        <li>✓ Acceso a Apex Coins</li>
+                        <li>✓ Tienda Apex Virtual</li>
+                        <li>✓ Seguimiento de Progreso</li>
+                        <li>✓ Certificado Mensual</li>
+                    </ul>
+                    <button class="btn-inscribir" onclick="contactarWhatsApp('+51910908104', 'Plan Básico')">
+                        Inscribirse Ahora
+                    </button>
+                </div>
+            </div>
+
+            <!-- PLAN INTENSIVO -->
+            <div class="plan-card featured">
+                <div class="plan-header">
+                    <h3>Plan Intensivo</h3>
+                    <span class="badge featured">⭐ Recomendado</span>
+                </div>
+                <div class="plan-body">
+                    <div class="price-section">
+                        <span class="original-price">S/. 249</span>
+                        <span class="discount-tag featured">-30%</span>
+                    </div>
+                    <p class="final-price">S/. 174.30/mes</p>
+                    <p class="first-month">📌 Precio especial primer mes</p>
+                    <ul class="features-list">
+                        <li>✓ 3 Clases de Ajedrez/semana</li>
+                        <li>✓ 2 Clases de Matemática/semana</li>
+                        <li>✓ Lunes a Viernes</li>
+                        <li>✓ Acceso Premium Apex Coins</li>
+                        <li>✓ Tienda Apex Expandida</li>
+                        <li>✓ Reportes Semanales</li>
+                    </ul>
+                    <button class="btn-inscribir featured" onclick="contactarWhatsApp('+51910908104', 'Plan Intensivo')">
+                        ¡Inscribirse Ahora!
+                    </button>
+                </div>
+            </div>
+
+            <!-- PLAN PERSONALIZADO -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <h3>Plan Personalizado</h3>
+                    <span class="badge">Premium</span>
+                </div>
+                <div class="plan-body">
+                    <p class="plan-desc">Precio a Consultar</p>
+                    <p class="discount-highlight">¡30% DESCUENTO!</p>
+                    <p class="first-month">En tu primer mes</p>
+                    <ul class="features-list">
+                        <li>✓ 3 Clases Ajedrez Personalizadas</li>
+                        <li>✓ 2 Clases Matemática Personalizadas</li>
+                        <li>✓ Horarios Flexibles</li>
+                        <li>✓ Acceso VIP Apex Coins</li>
+                        <li>✓ Mentor Asignado</li>
+                        <li>✓ Sesiones 1-a-1 Semanales</li>
+                    </ul>
+                    <button class="btn-inscribir premium" onclick="contactarWhatsApp('+51910908104', 'Plan Personalizado - 30% Descuento')">
+                        Consultar - 30% OFF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN APEX COINS -->
+    <section class="apex-coins" id="apex">
+        <h2>Sistema Apex Coins 🪙</h2>
+        <div class="apex-grid">
+            <div class="apex-card">
+                <h3>¿Qué son los Apex Coins?</h3>
+                <p>Los Apex Coins son una <strong>economía virtual</strong> donde los alumnos ganan coins por méritos académicos:</p>
+                <ul class="apex-list">
+                    <li>✨ <strong>Tareas Completadas:</strong> 50 coins</li>
+                    <li>🏆 <strong>Buena Conducta:</strong> 25 coins/semana</li>
+                    <li>⭐ <strong>Logros Especiales:</strong> 100+ coins</li>
+                    <li>🎯 <strong>Participación en Clase:</strong> 10-20 coins</li>
+                </ul>
+                <p style="margin-top: 1rem; font-weight: bold; color: #FFD700;">Acumula y canjea en nuestra Tienda Apex</p>
+            </div>
+
+            <div class="apex-card">
+                <h3>Tienda Apex - Premios</h3>
+                <div class="shop-grid">
+                    <div class="shop-item">
+                        <span class="item-icon">🏅</span>
+                        <p><strong>Medalla de Honor</strong></p>
+                        <p class="item-price">150 coins</p>
+                    </div>
+                    <div class="shop-item">
+                        <span class="item-icon">🎮</span>
+                        <p><strong>Acceso Premium</strong></p>
+                        <p class="item-price">200 coins</p>
+                    </div>
+                    <div class="shop-item">
+                        <span class="item-icon">📚</span>
+                        <p><strong>Libro Digital</strong></p>
+                        <p class="item-price">100 coins</p>
+                    </div>
+                    <div class="shop-item">
+                        <span class="item-icon">🎓</span>
+                        <p><strong>Certificado Especial</strong></p>
+                        <p class="item-price">250 coins</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANEL DE PAPÁS -->
+    <section style="text-align: center; padding: 3rem 2rem; background: #E3F2FD; margin: 3rem 0;">
+        <h2 style="color: #0066CC; margin-bottom: 1rem;">👨‍👩‍👧‍👦 ¿Eres Papá?</h2>
+        <p style="color: #666; margin-bottom: 1.5rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Accede a la información de tu hijo, sus credenciales de acceso y su progreso en tiempo real.
+        </p>
+        <a href="padres-panel.html" class="btn" style="background: #0066CC; color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block; transition: all 0.3s;">
+            👨‍👩‍👧‍👦 Ir a Panel de Papás
+        </a>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section class="contact">
+        <h2>¿Dudas o Preguntas?</h2>
+        <p>Estamos aquí para ayudarte</p>
+        <button class="btn-whatsapp" onclick="contactarWhatsApp('+51910908104', '¡Hola! Me gustaría conocer más sobre los planes')">
+            💬 Contáctanos por WhatsApp
+        </button>
+    </section>
+
+    <!-- ACCESO PANELES -->
+    <section class="panels-access">
+        <h2>Acceso a Paneles</h2>
+        <a href="teacher-panel.html" class="panel-btn teacher">👨‍🏫 Panel del Profesor</a>
+        <a href="student-panel.html" class="panel-btn student">👨‍🎓 Panel del Alumno</a>
+        <a href="padres-panel.html" class="panel-btn teacher">👨‍👩‍👧‍👦 Panel de Papás</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Academia Virtual. Todos los derechos reservados.</p>
+        <p>Disciplina • Liderazgo • Responsabilidad</p>
+    </footer>
+
+    <!-- TEMA TOGGLE -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+
+    <!-- SCRIPTS -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="notifications.js"></script>
+    <script src="analytics.js"></script>
+
+    <script>
+        function contactarWhatsApp(numero, mensaje) {
+            const textoEncoded = encodeURIComponent(mensaje);
+            const numeroLimpio = numero.replace(/\s/g, '');
+            window.open(`https://wa.me/${numeroLimpio}?text=${textoEncoded}`, '_blank');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('academia_theme', isDark ? 'dark' : 'light');
+            document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        // Cargar tema guardado
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('academia_theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle').textContent = '☀️';
+            }
+        });
+    </script>
+</body>
+</html>

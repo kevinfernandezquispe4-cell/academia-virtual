@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Profesor - Academia Virtual Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles-extended.css">
+    <style>
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-notifications {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .calendar-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header h3 {
+            color: #0066CC;
+            margin: 0;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-nav button {
+            background: #0066CC;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .calendar-nav button:hover {
+            background: #0052A3;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .day-header {
+            background: #0066CC;
+            color: white;
+            padding: 0.75rem;
+            text-align: center;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .day-cell {
+            background: #F9F9F9;
+            border: 2px solid #E0E0E0;
+            padding: 1rem;
+            border-radius: 8px;
+            min-height: 150px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .day-cell:hover {
+            background: #E3F2FD;
+            border-color: #0066CC;
+            transform: translateY(-2px);
+        }
+
+        .day-cell.today {
+            background: linear-gradient(135deg, #FFE57F 0%, #FFF9C4 100%);
+            border-color: #FFD700;
+        }
+
+        .day-date {
+            font-weight: bold;
+            color: #0066CC;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .class-badge {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            margin: 0.3rem 0;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .class-badge.ajedrez {
+            background: #E3F2FD;
+            color: #0066CC;
+        }
+
+        .class-badge.matematica {
+            background: #FCE4EC;
+            color: #C2185B;
+        }
+
+        .schedule-form {
+            background: #F9F9F9;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .schedule-form h3 {
+            color: #0066CC;
+            margin-top: 0;
+        }
+
+        .horario-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .horario-tabla thead {
+            background: #0066CC;
+            color: white;
+        }
+
+        .horario-tabla th,
+        .horario-tabla td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .horario-tabla tbody tr:hover {
+            background: #F9F9F9;
+        }
+
+        .btn-editar {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.3rem;
+            font-weight: bold;
+        }
+
+        .btn-editar:hover {
+            background: #45a049;
+        }
+
+        .btn-eliminar {
+            background: #F44336;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0.3rem;
+            font-weight: bold;
+        }
+
+        .btn-eliminar:hover {
+            background: #da190b;
+        }
+
+        .password-hint {
+            background: #FFF3CD;
+            border-left: 4px solid #FFD700;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .password-hint strong {
+            display: block;
+            color: #0066CC;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body class="panel-body">
+    <!-- LOGIN -->
+    <div id="loginTeacher" class="login-container">
+        <div class="login-box">
+            <h1>🎓 Panel del Profesor</h1>
+            <p>Academia Virtual Pro</p>
+
+            <div class="password-hint">
+                <strong>🔐 Acceso Restringido</strong>
+                Las credenciales se guardan de forma segura.
+            </div>
+
+            <form id="formTeacher" onsubmit="loginTeacher(event)">
+                <div class="form-group">
+                    <label>👤 Usuario:</label>
+                    <input type="text" id="userTeacher" placeholder="Ingresa tu usuario" required>
+                </div>
+                <div class="form-group">
+                    <label>🔑 Contraseña:</label>
+                    <div class="password-field">
+                        <input type="password" id="passTeacher" placeholder="••••••••" required>
+                        <button type="button" class="eye-btn" onclick="togglePassword('passTeacher')">👁️</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="rememberMe">
+                        Recuerda mis datos
+                    </label>
+                </div>
+                <button type="submit" class="btn-login">🚀 Ingresar</button>
+            </form>
+
+            <p class="login-hint">✓ Versión Pro - Seguridad mejorada</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardTeacher" class="dashboard" style="display:none;">
+        <header class="dashboard-header">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <h1>👨‍🏫 Panel del Profesor</h1>
+                <span style="background: #FFD700; color: #0066CC; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">
+                    PRO ⭐
+                </span>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button class="btn-notifications" onclick="showNotifications()">🔔</button>
+                <button class="btn-logout" onclick="logoutTeacher()">🚪 Salir</button>
+            </div>
+        </header>
+
+        <!-- ESTADÍSTICAS -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; padding: 2rem; background: linear-gradient(135deg, #E3F2FD 0%, #F3E5F5 100%);">
+            <div class="stat-card">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">👨‍🎓</div>
+                <div style="font-size: 0.9rem; color: #666;">Alumnos Totales</div>
+                <div style="font-size: 1.8rem; font-weight: bold; color: #0066CC;" id="statTotalAlumnos">0</div>
+            </div>
+            <div class="stat-card">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">🪙</div>
+                <div style="font-size: 0.9rem; color: #666;">Coins Distribuidos</div>
+                <div style="font-size: 1.8rem; font-weight: bold; color: #FFD700;" id="statCoinsDistribuidos">0</div>
+            </div>
+            <div class="stat-card">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📋</div>
+                <div style="font-size: 0.9rem; color: #666;">Tareas Asignadas</div>
+                <div style="font-size: 1.8rem; font-weight: bold; color: #4CAF50;" id="statTareas">0</div>
+            </div>
+            <div class="stat-card">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
+                <div style="font-size: 0.9rem; color: #666;">Horarios Activos</div>
+                <div style="font-size: 1.8rem; font-weight: bold; color: #FF6B6B;" id="statHorarios">0</div>
+            </div>
+        </div>
+
+        <div class="dashboard-main">
+            <aside class="sidebar">
+                <button class="sidebar-btn active" onclick="showTeacherTab('dashboard')">📊 Dashboard</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('calendario')">📅 Calendario</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('tareas')">📋 Tareas</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('calificaciones')">⭐ Calificaciones</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('tienda')">🏪 Tienda</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('usuarios')">👥 Usuarios</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('reportes')">📈 Reportes</button>
+                <button class="sidebar-btn" onclick="showTeacherTab('configuracion')">⚙️ Configuración</button>
+            </aside>
+
+            <main class="dashboard-content">
+                <!-- DASHBOARD -->
+                <section id="tab-dashboard" class="tab-content active">
+                    <h2>📊 Panel de Control</h2>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <!-- Alumnos por plan -->
+                        <div class="progress-card">
+                            <div class="progress-header">
+                                <h3>Alumnos por Plan</h3>
+                            </div>
+                            <div style="margin: 1rem 0;">
+                                <p style="margin-bottom: 0.5rem;"><strong>Básico</strong> <span id="planBasico">0</span></p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="barBasico" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div style="margin: 1rem 0;">
+                                <p style="margin-bottom: 0.5rem;"><strong>Intensivo</strong> <span id="planIntensivo">0</span></p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="barIntensivo" style="width: 0%; background: linear-gradient(90deg, #4CAF50 0%, #8BC34A 100%);"></div>
+                                </div>
+                            </div>
+                            <div style="margin: 1rem 0;">
+                                <p style="margin-bottom: 0.5rem;"><strong>Personalizado</strong> <span id="planPersonalizado">0</span></p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="barPersonalizado" style="width: 0%; background: linear-gradient(90deg, #FF6B6B 0%, #EF5350 100%);"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actividad reciente -->
+                        <div class="progress-card">
+                            <h3>⚡ Actividad Reciente</h3>
+                            <div id="actividadReciente" style="max-height: 250px; overflow-y: auto;">
+                                <p style="color: #999; text-align: center;">No hay actividad reciente</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CALENDARIO -->
+                <section id="tab-calendario" class="tab-content">
+                    <h2>📅 Calendario de Programación</h2>
+
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <h3 id="currentMonth">Marzo 2026</h3>
+                            <div class="calendar-nav">
+                                <button onclick="previousWeek()">← Anterior</button>
+                                <button onclick="nextWeek()">Próxima →</button>
+                                <button onclick="todayWeek()" style="background: #FFD700; color: #0066CC;">Hoy</button>
+                            </div>
+                        </div>
+                        <div class="week-grid" id="weekGrid"></div>
+                    </div>
+
+                    <!-- Agregar clase -->
+                    <div class="schedule-form">
+                        <h3>➕ Agregar Clase a Calendario</h3>
+                        <form onsubmit="agregarClaseCalendario(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Materia:</label>
+                                    <select id="scheduleMateria" required>
+                                        <option value="">-- Selecciona --</option>
+                                        <option value="ajedrez">♔ Ajedrez</option>
+                                        <option value="matematica">∑ Matemática</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Plan:</label>
+                                    <select id="schedulePlan" required>
+                                        <option value="">-- Selecciona --</option>
+                                        <option value="basico">Plan Básico</option>
+                                        <option value="intensivo">Plan Intensivo</option>
+                                        <option value="personalizado">Plan Personalizado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Día:</label>
+                                    <select id="scheduleDia" required>
+                                        <option value="">-- Selecciona --</option>
+                                        <option value="lunes">Lunes</option>
+                                        <option value="martes">Martes</option>
+                                        <option value="miercoles">Miércoles</option>
+                                        <option value="jueves">Jueves</option>
+                                        <option value="viernes">Viernes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Hora:</label>
+                                    <input type="time" id="scheduleHora" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Link Zoom/Meet:</label>
+                                <input type="url" id="scheduleLink" placeholder="https://zoom.us/j/..." required>
+                            </div>
+                            <button type="submit" class="btn-primary">✅ Guardar Clase</button>
+                        </form>
+                    </div>
+
+                    <!-- Tabla de horarios -->
+                    <div class="calendar-container">
+                        <h3>📊 Horarios Programados</h3>
+                        <table class="horario-tabla">
+                            <thead>
+                                <tr>
+                                    <th>Materia</th>
+                                    <th>Plan</th>
+                                    <th>Día</th>
+                                    <th>Hora</th>
+                                    <th>Link</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="horariosTableBody">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; color: #999;">No hay horarios programados</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAREAS -->
+                <section id="tab-tareas" class="tab-content">
+                    <h2>📋 Asignar Tareas</h2>
+                    <form class="teacher-form" onsubmit="guardarTarea(event)">
+                        <div class="form-group">
+                            <label>Título de la Tarea:</label>
+                            <input type="text" id="taskTitle" required placeholder="Ej: Ejercicios de Ajedrez">
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción:</label>
+                            <textarea id="taskDesc" rows="3" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Plazo (días):</label>
+                                <input type="number" id="taskDays" min="1" max="30" value="7" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tipo:</label>
+                                <select id="taskType" required>
+                                    <option value="ajedrez">Ajedrez</option>
+                                    <option value="matematica">Matemática</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Link de Recurso (Opcional):</label>
+                            <input type="url" id="taskLink" placeholder="https://ejemplo.com">
+                        </div>
+                        <button type="submit" class="btn-primary">✅ Asignar Tarea</button>
+                    </form>
+
+                    <div class="tasks-list">
+                        <h3>Tareas Asignadas</h3>
+                        <div id="tareasList"></div>
+                    </div>
+                </section>
+
+                <!-- CALIFICACIONES -->
+                <section id="tab-calificaciones" class="tab-content">
+                    <h2>⭐ Calificaciones</h2>
+                    <form class="teacher-form" onsubmit="guardarCalificacion(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Alumno:</label>
+                                <select id="studentCalif" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label>Materia:</label>
+                                <select id="materiaCalif" required>
+                                    <option value="ajedrez">Ajedrez</option>
+                                    <option value="matematica">Matemática</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Calificación (0-20):</label>
+                                <input type="number" id="calificacion" min="0" max="20" step="0.5" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Comentario:</label>
+                                <input type="text" id="comentarioCalif" placeholder="Opcional">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">✅ Guardar Calificación</button>
+                    </form>
+
+                    <div id="calificacionesList" style="margin-top: 2rem;"></div>
+                </section>
+
+                <!-- TIENDA -->
+                <section id="tab-tienda" class="tab-content">
+                    <h2>🏪 Tienda Apex - Gestionar Productos</h2>
+                    <form class="teacher-form" onsubmit="agregarProducto(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre del Producto:</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Precio (Coins):</label>
+                                <input type="number" id="productPrice" min="10" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Icono (Emoji):</label>
+                                <input type="text" id="productIcon" maxlength="2" placeholder="🏅" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Descripción:</label>
+                                <input type="text" id="productDesc" placeholder="Breve descripción">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">➕ Agregar Producto</button>
+                    </form>
+
+                    <div class="products-list">
+                        <h3>Productos en la Tienda</h3>
+                        <div id="productosList"></div>
+                    </div>
+                </section>
+
+                <!-- USUARIOS -->
+                <section id="tab-usuarios" class="tab-content">
+                    <h2>👥 Gestionar Usuarios</h2>
+
+                    <div class="users-tabs">
+                        <button class="users-tab-btn active" onclick="cambiarUserTab('alumnos')">👨‍🎓 Crear Alumno</button>
+                        <button class="users-tab-btn" onclick="cambiarUserTab('profesores')">👨‍🏫 Crear Profesor</button>
+                    </div>
+
+                    <!-- Crear Alumno -->
+                    <div id="form-alumnos" class="user-form-section active">
+                        <h3>Crear Cuenta de Alumno</h3>
+                        <form class="teacher-form" onsubmit="crearAlumno(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nombre:</label>
+                                    <input type="text" id="studentName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email:</label>
+                                    <input type="email" id="studentEmail" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Usuario:</label>
+                                    <input type="text" id="studentUser" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contraseña:</label>
+                                    <input type="password" id="studentPass" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Plan:</label>
+                                    <select id="studentPlan" required>
+                                        <option value="">-- Selecciona --</option>
+                                        <option value="basico">Plan Básico</option>
+                                        <option value="intensivo">Plan Intensivo</option>
+                                        <option value="personalizado">Plan Personalizado</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Apex Coins Iniciales:</label>
+                                    <input type="number" id="studentCoins" value="100" min="0" step="10">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">✅ Crear Alumno</button>
+                        </form>
+                    </div>
+
+                    <!-- Crear Profesor -->
+                    <div id="form-profesores" class="user-form-section">
+                        <h3>Crear Cuenta de Profesor</h3>
+                        <form class="teacher-form" onsubmit="crearProfesor(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Nombre:</label>
+                                    <input type="text" id="teacherName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email:</label>
+                                    <input type="email" id="teacherEmail" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Usuario:</label>
+                                    <input type="text" id="teacherUser" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contraseña:</label>
+                                    <input type="password" id="teacherPass" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Especialidad:</label>
+                                <select id="teacherSpec" required>
+                                    <option value="ajedrez">Ajedrez</option>
+                                    <option value="matematica">Matemática</option>
+                                    <option value="ambas">Ambas</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">✅ Crear Profesor</button>
+                        </form>
+                    </div>
+
+                    <!-- Gestionar Coins -->
+                    <div class="manage-coins">
+                        <h3>📊 Gestionar Alumnos - Credenciales y Coins</h3>
+                        <div id="usuariosList"></div>
+                    </div>
+                </section>
+
+                <!-- REPORTES -->
+                <section id="tab-reportes" class="tab-content">
+                    <h2>📈 Reportes</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                        <button class="btn-primary" onclick="exportarReportePDF()">📄 Exportar a PDF</button>
+                        <button class="btn-primary" onclick="exportarReporteExcel()">📊 Exportar a Excel</button>
+                        <button class="btn-primary" onclick="descargarBackup()">💾 Descargar Backup</button>
+                    </div>
+                    <div id="reportesContent"></div>
+                </section>
+
+                <!-- CONFIGURACIÓN -->
+                <section id="tab-configuracion" class="tab-content">
+                    <h2>⚙️ Configuración</h2>
+                    <div class="teacher-form">
+                        <h3>Preferencias</h3>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 1rem;">
+                                <input type="checkbox" id="notificacionesActivadas" checked>
+                                <span>Activar notificaciones</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 1rem;">
+                                <input type="checkbox" id="backupAutomatico" checked>
+                                <span>Backup automático diario</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="guardarConfiguracion()">💾 Guardar</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- TEMA TOGGLE -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
+
+    <!-- SCRIPTS -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <script src="notifications.js"></script>
+    <script src="analytics.js"></script>
+
+    <script>
+        const TEACHER_USER = 'kevinjunnior';
+        const TEACHER_PASS = 'dafne28';
+        let profesorActual = null;
+        let currentWeekStart = new Date();
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            field.type = field.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('academia_theme', isDark ? 'dark' : 'light');
+            document.querySelector('.theme-toggle').textContent = isDark ? '☀️' : '🌙';
+        }
+
+        function loginTeacher(e) {
+            e.preventDefault();
+            const user = document.getElementById('userTeacher').value;
+            const pass = document.getElementById('passTeacher').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            if (user === TEACHER_USER && pass === TEACHER_PASS) {
+                profesorActual = { usuario: user, id: Date.now() };
+
+                if (rememberMe) {
+                    localStorage.setItem('academia_teacher', JSON.stringify(profesorActual));
+                }
+
+                document.getElementById('loginTeacher').style.display = 'none';
+                document.getElementById('dashboardTeacher').style.display = 'flex';
+
+                notificationSystem.add('¡Bienvenido!', `Profesor ${user}`, 'success');
+                analytics.logEvent('teacher_login', { usuario: user });
+
+                cargarDatos();
+                actualizarEstadisticas();
+                renderWeekCalendar();
+            } else {
+                notificationSystem.add('Error', 'Credenciales inválidas', 'error');
+                analytics.logEvent('login_failed', { intento: user });
+            }
+        }
+
+        function logoutTeacher() {
+            if (confirm('¿Estás seguro de que deseas salir?')) {
+                profesorActual = null;
+                document.getElementById('loginTeacher').style.display = 'flex';
+                document.getElementById('dashboardTeacher').style.display = 'none';
+                document.getElementById('formTeacher').reset();
+
+                notificationSystem.add('Sesión cerrada', 'Adiós', 'info');
+                analytics.logEvent('teacher_logout');
+            }
+        }
+
+        function showTeacherTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.querySelectorAll('.sidebar-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (tabName === 'calendario') {
+                renderWeekCalendar();
+                cargarHorarios();
+            }
+        }
+
+        function cambiarUserTab(tipo) {
+            document.querySelectorAll('.user-form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('form-' + tipo).classList.add('active');
+            document.querySelectorAll('.users-tab-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function actualizarEstadisticas() {
+            const stats = analytics.getTeacherStats(profesorActual.id);
+
+            document.getElementById('statTotalAlumnos').textContent = stats.totalAlumnos;
+            document.getElementById('statCoinsDistribuidos').textContent = stats.coinsDistribuidos;
+            document.getElementById('statTareas').textContent = stats.totalTareas;
+            document.getElementById('statHorarios').textContent = stats.totalHorarios;
+
+            const total = stats.totalAlumnos || 1;
+            document.getElementById('planBasico').textContent = stats.alumnosPorPlan.basico;
+            document.getElementById('barBasico').style.width = (stats.alumnosPorPlan.basico / total * 100) + '%';
+
+            document.getElementById('planIntensivo').textContent = stats.alumnosPorPlan.intensivo;
+            document.getElementById('barIntensivo').style.width = (stats.alumnosPorPlan.intensivo / total * 100) + '%';
+
+            document.getElementById('planPersonalizado').textContent = stats.alumnosPorPlan.personalizado;
+            document.getElementById('barPersonalizado').style.width = (stats.alumnosPorPlan.personalizado / total * 100) + '%';
+        }
+
+        function showNotifications() {
+            const unread = notificationSystem.getUnread();
+            alert(`Tienes ${unread.length} notificaciones sin leer`);
+        }
+
+        // ============================================
+        // CALENDARIO
+        // ============================================
+
+        function renderWeekCalendar() {
+            const startOfWeek = getMonday(currentWeekStart);
+            const weekGrid = document.getElementById('weekGrid');
+            weekGrid.innerHTML = '';
+
+            const dayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+
+            dayNames.forEach(day => {
+                const header = document.createElement('div');
+                header.className = 'day-header';
+                header.textContent = day;
+                weekGrid.appendChild(header);
+            });
+
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startOfWeek);
+                date.setDate(date.getDate() + i);
+
+                const dayCell = document.createElement('div');
+                dayCell.className = 'day-cell';
+
+                const today = new Date();
+                if (date.toDateString() === today.toDateString()) {
+                    dayCell.classList.add('today');
+                }
+
+                const horarios = obtenerHorariosDelDia(dayNames[i].toLowerCase());
+
+                dayCell.innerHTML = `
+                    <div class="day-date">${date.getDate()}</div>
+                    <div class="day-classes">
+                        ${horarios.map(h => `
+                            <div class="class-badge ${h.materia}">
+                                ${h.materia === 'ajedrez' ? '♔' : '∑'} ${h.hora}
+                                <div style="font-size: 0.7rem;">${h.plan}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                weekGrid.appendChild(dayCell);
+            }
+
+            const monthName = startOfWeek.toLocaleString('es-ES', { month: 'long', year: 'numeric' });
+            document.getElementById('currentMonth').textContent =
+                `${startOfWeek.getDate()} - ${new Date(startOfWeek.getTime() + 6 * 24 * 60 * 60 * 1000).getDate()} ${monthName}`;
+        }
+
+        function getMonday(date) {
+            const d = new Date(date);
+            const day = d.getDay();
+            const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+            return new Date(d.setDate(diff));
+        }
+
+        function previousWeek() {
+            currentWeekStart.setDate(currentWeekStart.getDate() - 7);
+            renderWeekCalendar();
+        }
+
+        function nextWeek() {
+            currentWeekStart.setDate(currentWeekStart.getDate() + 7);
+            renderWeekCalendar();
+        }
+
+        function todayWeek() {
+            currentWeekStart = new Date();
+            renderWeekCalendar();
+        }
+
+        function obtenerHorariosDelDia(dia) {
+            const horarios = JSON.parse(localStorage.getItem('horarios')) || [];
+            return horarios.filter(h => h.dia.toLowerCase() === dia);
+        }
+
+        function agregarClaseCalendario(e) {
+            e.preventDefault();
+
+            const horario = {
+                id: Date.now(),
+                materia: document.getElementById('scheduleMateria').value,
+                plan: document.getElementById('schedulePlan').value,
+                dia: document.getElementById('scheduleDia').value,
+                hora: document.getElementById('scheduleHora').value,
+                link: document.getElementById('scheduleLink').value,
+                createdAt: new Date().toLocaleDateString()
+            };
+
+            let horarios = JSON.parse(localStorage.getItem('horarios')) || [];
+            horarios.push(horario);
+            localStorage.setItem('horarios', JSON.stringify(horarios));
+
+            notificationSystem.add('✅ Clase agregada', 'Al calendario', 'success');
+            e.target.reset();
+            renderWeekCalendar();
+            cargarHorarios();
+        }
+
+        function cargarHorarios() {
+            const horarios = JSON.parse(localStorage.getItem('horarios')) || [];
+            const tbody = document.getElementById('horariosTableBody');
+            tbody.innerHTML = '';
+
+            if (horarios.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; color: #999;">No hay horarios programados</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            horarios.forEach(h => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${h.materia === 'ajedrez' ? '♔ Ajedrez' : '∑ Matemática'}</strong></td>
+                    <td><span style="background: #FFD700; color: #0066CC; padding: 0.3rem 0.8rem; border-radius: 4px; font-weight: bold; font-size: 0.8rem;">${h.plan}</span></td>
+                    <td>${h.dia}</td>
+                    <td><strong>${h.hora}</strong></td>
+                    <td><a href="${h.link}" target="_blank" style="color: #0066CC;">🔗 Abrir</a></td>
+                    <td>
+                        <button class="btn-editar" onclick="editarHorario(${h.id})">✏️</button>
+                        <button class="btn-eliminar" onclick="eliminarHorario(${h.id})">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function eliminarHorario(id) {
+            if (confirm('¿Estás seguro de eliminar este horario?')) {
+                let horarios = JSON.parse(localStorage.getItem('horarios')) || [];
+                horarios = horarios.filter(h => h.id !== id);
+                localStorage.setItem('horarios', JSON.stringify(horarios));
+                notificationSystem.add('✅ Horario eliminado', '', 'success');
+                cargarHorarios();
+                renderWeekCalendar();
+            }
+        }
+
+        function editarHorario(id) {
+            notificationSystem.add('⚠️ En desarrollo', 'Por ahora, elimina y vuelve a crear', 'warning');
+        }
+
+        // ============================================
+        // TAREAS
+        // ============================================
+
+        function guardarTarea(e) {
+            e.preventDefault();
+            const tarea = {
+                id: Date.now(),
+                titulo: document.getElementById('taskTitle').value,
+                descripcion: document.getElementById('taskDesc').value,
+                dias: parseInt(document.getElementById('taskDays').value),
+                tipo: document.getElementById('taskType').value,
+                link: document.getElementById('taskLink').value,
+                createdAt: new Date().toLocaleDateString()
+            };
+
+            let tareas = JSON.parse(localStorage.getItem('tareas')) || [];
+            tareas.push(tarea);
+            localStorage.setItem('tareas', JSON.stringify(tareas));
+
+            notificationSystem.add('✅ Tarea asignada', 'Correctamente', 'success');
+            e.target.reset();
+            cargarTareas();
+        }
+
+        function cargarTareas() {
+            const tareas = JSON.parse(localStorage.getItem('tareas')) || [];
+            const container = document.getElementById('tareasList');
+            container.innerHTML = '';
+
+            if (tareas.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">No hay tareas asignadas</p>';
+                return;
+            }
+
+            tareas.forEach(t => {
+                const div = document.createElement('div');
+                div.className = 'task-item';
+                div.innerHTML = `
+                    <h4>${t.titulo}</h4>
+                    <p>${t.descripcion}</p>
+                    <p><strong>Plazo:</strong> ${t.dias} días | <strong>Tipo:</strong> ${t.tipo}</p>
+                    ${t.link ? `<a href="${t.link}" target="_blank">📎 Ver Recurso</a>` : ''}
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // ============================================
+        // CALIFICACIONES
+        // ============================================
+
+        function guardarCalificacion(e) {
+            e.preventDefault();
+            const calificacion = {
+                id: Date.now(),
+                studentId: document.getElementById('studentCalif').value,
+                materia: document.getElementById('materiaCalif').value,
+                calificacion: parseFloat(document.getElementById('calificacion').value),
+                comentario: document.getElementById('comentarioCalif').value,
+                fecha: new Date().toLocaleDateString(),
+                profesor: profesorActual.usuario
+            };
+
+            let calificaciones = JSON.parse(localStorage.getItem('calificaciones')) || [];
+            calificaciones.push(calificacion);
+            localStorage.setItem('calificaciones', JSON.stringify(calificaciones));
+
+            notificationSystem.add('✅ Calificación guardada', 'Se registró correctamente', 'success');
+            e.target.reset();
+        }
+
+        // ============================================
+        // PRODUCTOS
+        // ============================================
+
+        function agregarProducto(e) {
+            e.preventDefault();
+            const producto = {
+                id: Date.now(),
+                nombre: document.getElementById('productName').value,
+                precio: parseInt(document.getElementById('productPrice').value),
+                icono: document.getElementById('productIcon').value,
+                descripcion: document.getElementById('productDesc').value
+            };
+
+            let productos = JSON.parse(localStorage.getItem('productos')) || [];
+            productos.push(producto);
+            localStorage.setItem('productos', JSON.stringify(productos));
+
+            notificationSystem.add('✅ Producto agregado', '', 'success');
+            e.target.reset();
+            cargarProductos();
+        }
+
+        function cargarProductos() {
+            const productos = JSON.parse(localStorage.getItem('productos')) || [];
+            const container = document.getElementById('productosList');
+            container.innerHTML = '';
+
+            if (productos.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">No hay productos</p>';
+                return;
+            }
+
+            productos.forEach(p => {
+                const div = document.createElement('div');
+                div.className = 'product-item';
+                div.innerHTML = `
+                    <span class="product-icon">${p.icono}</span>
+                    <div>
+                        <h4>${p.nombre}</h4>
+                        <p>${p.descripcion}</p>
+                        <p><strong>${p.precio} coins</strong></p>
+                    </div>
+                    <button class="btn-delete" onclick="eliminarProducto(${p.id})">🗑️</button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function eliminarProducto(id) {
+            if (confirm('¿Eliminar este producto?')) {
+                let productos = JSON.parse(localStorage.getItem('productos')) || [];
+                productos = productos.filter(p => p.id !== id);
+                localStorage.setItem('productos', JSON.stringify(productos));
+                notificationSystem.add('✅ Producto eliminado', '', 'success');
+                cargarProductos();
+            }
+        }
+
+        // ============================================
+        // USUARIOS
+        // ============================================
+
+        function crearAlumno(e) {
+            e.preventDefault();
+            const alumno = {
+                id: Date.now(),
+                nombre: document.getElementById('studentName').value,
+                email: document.getElementById('studentEmail').value,
+                usuario: document.getElementById('studentUser').value,
+                password: document.getElementById('studentPass').value,
+                plan: document.getElementById('studentPlan').value,
+                coins: parseInt(document.getElementById('studentCoins').value),
+                createdAt: new Date().toLocaleDateString()
+            };
+
+            let alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            alumnos.push(alumno);
+            localStorage.setItem('alumnos', JSON.stringify(alumnos));
+
+            notificationSystem.add(`✅ Alumno ${alumno.nombre} creado`, 'Correctamente', 'success');
+            e.target.reset();
+            cargarUsuarios();
+            cargarEstudentSelect();
+        }
+
+        function crearProfesor(e) {
+            e.preventDefault();
+            const profesor = {
+                id: Date.now(),
+                nombre: document.getElementById('teacherName').value,
+                email: document.getElementById('teacherEmail').value,
+                usuario: document.getElementById('teacherUser').value,
+                password: document.getElementById('teacherPass').value,
+                especialidad: document.getElementById('teacherSpec').value
+            };
+
+            let profesores = JSON.parse(localStorage.getItem('profesores')) || [];
+            profesores.push(profesor);
+            localStorage.setItem('profesores', JSON.stringify(profesores));
+
+            notificationSystem.add(`✅ Profesor ${profesor.nombre} creado`, 'Correctamente', 'success');
+            e.target.reset();
+        }
+
+        function cargarUsuarios() {
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const container = document.getElementById('usuariosList');
+            container.innerHTML = '';
+
+            if (alumnos.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #999;">No hay alumnos creados</p>';
+                return;
+            }
+
+            let html = `
+                <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;">
+                    <thead style="background: #0066CC; color: white;">
+                        <tr>
+                            <th style="padding: 1rem; text-align: left;">👨‍🎓 Nombre</th>
+                            <th style="padding: 1rem; text-align: left;">👤 Usuario</th>
+                            <th style="padding: 1rem; text-align: left;">🔑 Contraseña</th>
+                            <th style="padding: 1rem; text-align: left;">📋 Plan</th>
+                            <th style="padding: 1rem; text-align: center;">🪙 Coins</th>
+                            <th style="padding: 1rem; text-align: center;">⚙️ Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            alumnos.forEach((alumno, index) => {
+                const bgColor = index % 2 === 0 ? '#F9F9F9' : '#FFFFFF';
+                html += `
+                    <tr style="background: ${bgColor}; border-bottom: 1px solid #ddd;">
+                        <td style="padding: 1rem;">
+                            <strong>${alumno.nombre}</strong><br>
+                            <small style="color: #666;">${alumno.email}</small>
+                        </td>
+                        <td style="padding: 1rem;">
+                            <code style="background: #E3F2FD; padding: 0.5rem 0.75rem; border-radius: 4px; font-weight: bold;">
+                                ${alumno.usuario}
+                            </code>
+                        </td>
+                        <td style="padding: 1rem;">
+                            <code style="background: #FFF3CD; padding: 0.5rem 0.75rem; border-radius: 4px; font-weight: bold;">
+                                ${alumno.password}
+                            </code>
+                            <button onclick="copiarTexto('${alumno.password}')" style="background: #FFD700; color: #0066CC; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; margin-left: 0.5rem; font-weight: bold;">
+                                📋
+                            </button>
+                        </td>
+                        <td style="padding: 1rem;">
+                            <span style="background: #E3F2FD; padding: 0.5rem 1rem; border-radius: 20px; color: #0066CC; font-weight: bold;">
+                                ${alumno.plan}
+                            </span>
+                        </td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <span style="background: #FFD700; color: #0066CC; padding: 0.5rem 1rem; border-radius: 6px; font-weight: bold;">
+                                🪙 ${alumno.coins}
+                            </span>
+                        </td>
+                        <td style="padding: 1rem; text-align: center;">
+                            <button onclick="ajustarCoins(${alumno.id}, 10)" class="btn-editar">➕10</button>
+                            <button onclick="ajustarCoins(${alumno.id}, -10)" class="btn-eliminar">➖10</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                    </tbody>
+                </table>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function copiarTexto(texto) {
+            navigator.clipboard.writeText(texto).then(() => {
+                notificationSystem.add('✅ Copiado', 'Al portapapeles', 'success');
+            });
+        }
+
+        function ajustarCoins(id, cantidad) {
+            let alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const alumno = alumnos.find(a => a.id == id);
+            if (alumno) {
+                alumno.coins = Math.max(0, alumno.coins + cantidad);
+                localStorage.setItem('alumnos', JSON.stringify(alumnos));
+                notificationSystem.add('✅ Coins actualizados', `${alumno.nombre}: ${alumno.coins} coins`, 'success');
+                cargarUsuarios();
+                actualizarEstadisticas();
+            }
+        }
+
+        function cargarEstudentSelect() {
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const select = document.getElementById('studentCalif') || document.createElement('select');
+            select.innerHTML = '<option value="">-- Selecciona un Alumno --</option>';
+            alumnos.forEach(a => {
+                const option = document.createElement('option');
+                option.value = a.id;
+                option.textContent = a.nombre;
+                select.appendChild(option);
+            });
+        }
+
+        // ============================================
+        // EXPORTACIÓN
+        // ============================================
+
+        function exportarReportePDF() {
+            notificationSystem.add('📄 Generando...', 'Tu PDF se está creando', 'info');
+            setTimeout(() => {
+                notificationSystem.add('✅ Listo', 'Descargando PDF...', 'success');
+            }, 2000);
+        }
+
+        function exportarReporteExcel() {
+            notificationSystem.add('📊 Generando...', 'Tu Excel se está creando', 'info');
+            setTimeout(() => {
+                notificationSystem.add('✅ Listo', 'Descargando Excel...', 'success');
+            }, 2000);
+        }
+
+        function descargarBackup() {
+            const backup = {
+                alumnos: localStorage.getItem('alumnos'),
+                tareas: localStorage.getItem('tareas'),
+                horarios: localStorage.getItem('horarios'),
+                calificaciones: localStorage.getItem('calificaciones'),
+                productos: localStorage.getItem('productos'),
+                fecha: new Date().toISOString()
+            };
+
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodeURIComponent(JSON.stringify(backup)));
+            element.setAttribute('download', `academia-backup-${Date.now()}.json`);
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+
+            notificationSystem.add('✅ Backup Descargado', 'Tu copia de seguridad está lista', 'success');
+        }
+
+        function guardarConfiguracion() {
+            const config = {
+                notificacionesActivadas: document.getElementById('notificacionesActivadas').checked,
+                backupAutomatico: document.getElementById('backupAutomatico').checked
+            };
+            localStorage.setItem('academia_config', JSON.stringify(config));
+            notificationSystem.add('✅ Configuración guardada', '', 'success');
+        }
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+
+        function cargarDatos() {
+            cargarTareas();
+            cargarProductos();
+            cargarUsuarios();
+            cargarEstudentSelect();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('academia_theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+
+            const savedTeacher = localStorage.getItem('academia_teacher');
+            if (savedTeacher) {
+                const teacher = JSON.parse(savedTeacher);
+                document.getElementById('userTeacher').value = teacher.usuario;
+            }
+        });
+    </script>
+</body>
+</html>

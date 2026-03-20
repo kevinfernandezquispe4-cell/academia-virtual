@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Papás - Academia Virtual</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .padres-body {
+            background-color: #F5F5F5;
+        }
+
+        .padres-header {
+            background: linear-gradient(135deg, #0066CC 0%, #0052A3 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .padres-header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        .padres-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+        }
+
+        .padres-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .padres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .alumno-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .alumno-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .alumno-card-header {
+            background: linear-gradient(135deg, #0066CC 0%, #0052A3 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .alumno-card-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .alumno-card-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .alumno-card-body {
+            padding: 2rem;
+        }
+
+        .credenciales-section {
+            background: #F0F0F0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .credencial-item {
+            margin-bottom: 1rem;
+        }
+
+        .credencial-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .credencial-label {
+            color: #0066CC;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .credencial-value {
+            background: white;
+            border: 2px solid #FFD700;
+            padding: 0.75rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: monospace;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .copy-btn {
+            background: #FFD700;
+            color: #0066CC;
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #FFC700;
+            transform: scale(1.05);
+        }
+
+        .copy-btn.copied {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .info-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section h4 {
+            color: #0066CC;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .info-item {
+            background: #F9F9F9;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid #FFD700;
+        }
+
+        .info-item-label {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item-value {
+            color: #0066CC;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .plan-badge {
+            display: inline-block;
+            background: #FFD700;
+            color: #0066CC;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .coins-display {
+            background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+            color: #0066CC;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .coins-display p {
+            margin: 0;
+        }
+
+        .coins-amount {
+            font-size: 2rem;
+            margin: 0.5rem 0;
+        }
+
+        .acceso-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .acceso-btn {
+            background: #0066CC;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .acceso-btn:hover {
+            background: #0052A3;
+            transform: translateY(-2px);
+        }
+
+        .acceso-btn.student {
+            background: #4CAF50;
+        }
+
+        .acceso-btn.student:hover {
+            background: #45a049;
+        }
+
+        .search-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .search-section h2 {
+            color: #0066CC;
+            margin-top: 0;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .search-form input,
+        .search-form select {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .search-form input:focus,
+        .search-form select:focus {
+            outline: none;
+            border-color: #0066CC;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .search-btn {
+            background: #FFD700;
+            color: #0066CC;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            grid-column: span 2;
+        }
+
+        .search-btn:hover {
+            background: #FFC700;
+            transform: translateY(-2px);
+        }
+
+        .instructions {
+            background: #E3F2FD;
+            border-left: 4px solid #0066CC;
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+        }
+
+        .instructions h3 {
+            color: #0066CC;
+            margin-top: 0;
+        }
+
+        .instructions ol {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .no-students {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .no-students h3 {
+            color: #0066CC;
+        }
+
+        .toggle-password {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .padres-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .padres-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .acceso-links {
+                grid-template-columns: 1fr;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-btn {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+<body class="padres-body">
+    <!-- HEADER -->
+    <div class="padres-header">
+        <h1>👨‍👩‍👧‍👦 Panel de Papás</h1>
+        <p>Accede a la información de tu hijo en Academia Virtual</p>
+    </div>
+
+    <!-- INSTRUCCIONES -->
+    <div class="padres-container">
+        <div class="instructions">
+            <h3>📋 Cómo usar esta página:</h3>
+            <ol>
+                <li>Busca el nombre de tu hijo en la sección "Buscar Alumno"</li>
+                <li>Verás sus credenciales (usuario y contraseña)</li>
+                <li>Copia el usuario y contraseña haciendo clic en el botón "📋 Copiar"</li>
+                <li>Haz clic en "🎓 Acceso Alumno" para que ingrese a su panel</li>
+                <li>Monitorea su progreso y Apex Coins</li>
+            </ol>
+        </div>
+
+        <!-- BÚSQUEDA -->
+        <div class="search-section">
+            <h2>🔍 Buscar Alumno</h2>
+            <div class="search-form">
+                <input 
+                    type="text" 
+                    id="searchName" 
+                    placeholder="Ingresa nombre del alumno..."
+                    onkeyup="buscarAlumno()"
+                >
+                <select id="searchPlan" onchange="buscarAlumno()">
+                    <option value="">-- Todos los Planes --</option>
+                    <option value="basico">Plan Básico</option>
+                    <option value="intensivo">Plan Intensivo</option>
+                    <option value="personalizado">Plan Personalizado</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ALUMNOS -->
+        <div id="alumnosContainer" class="padres-grid">
+            <div class="no-students">
+                <h3>📂 No hay alumnos registrados</h3>
+                <p>Los papás verán aquí los datos de los alumnos cuando el profesor los cree.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="background: #0066CC; color: white; text-align: center; padding: 2rem; margin-top: 3rem;">
+        <p>&copy; 2026 Academia Virtual</p>
+        <p>Disciplina • Liderazgo • Responsabilidad</p>
+    </footer>
+
+    <!-- SCRIPTS DE FIREBASE -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-database.js"></script>
+    <script src="config.js"></script>
+
+    <script>
+        // Cargar alumnos
+        function cargarAlumnos() {
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+            const container = document.getElementById('alumnosContainer');
+            
+            if (alumnos.length === 0) {
+                container.innerHTML = `
+                    <div class="no-students" style="grid-column: span 100%;">
+                        <h3>📂 No hay alumnos registrados</h3>
+                        <p>Los papás verán aquí los datos de los alumnos cuando el profesor los cree.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            alumnos.forEach(alumno => crearCardAlumno(alumno, container));
+        }
+
+        function crearCardAlumno(alumno, container) {
+            const card = document.createElement('div');
+            card.className = 'alumno-card';
+            card.innerHTML = `
+                <div class="alumno-card-header">
+                    <h3>👨‍🎓 ${alumno.nombre}</h3>
+                    <p><span class="plan-badge">${alumno.plan.toUpperCase()}</span></p>
+                </div>
+                <div class="alumno-card-body">
+                    <div class="credenciales-section">
+                        <h4 style="color: #0066CC; margin-top: 0;">🔐 Credenciales de Acceso</h4>
+                        
+                        <div class="credencial-item">
+                            <div class="credencial-label">👤 USUARIO:</div>
+                            <div class="credencial-value">
+                                <span id="user-${alumno.id}">${alumno.usuario}</span>
+                                <button class="toggle-password" onclick="copiarAlPortapapeles('${alumno.usuario}', 'user-${alumno.id}')">📋</button>
+                            </div>
+                        </div>
+
+                        <div class="credencial-item">
+                            <div class="credencial-label">🔑 CONTRASEÑA:</div>
+                            <div class="credencial-value">
+                                <span id="pass-${alumno.id}" style="letter-spacing: 2px;">${'•'.repeat(alumno.password.length)}</span>
+                                <button class="toggle-password" onclick="mostrarContrasena('${alumno.id}', '${alumno.password}')">👁️</button>
+                                <button class="toggle-password" onclick="copiarAlPortapapeles('${alumno.password}', 'pass-${alumno.id}')">📋</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h4>📊 Información</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-item-label">Email</div>
+                                <div class="info-item-value">${alumno.email}</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-item-label">Registrado</div>
+                                <div class="info-item-value">${alumno.createdAt || 'N/A'}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="coins-display">
+                        <p>Apex Coins Disponibles</p>
+                        <div class="coins-amount">🪙 ${alumno.coins || 0}</div>
+                    </div>
+
+                    <div class="acceso-links">
+                        <a href="student-panel.html" class="acceso-btn student" target="_blank">
+                            🎓 Ir a Panel Alumno
+                        </a>
+                        <a href="padres-panel.html" class="acceso-btn">
+                            🔄 Actualizar
+                        </a>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        }
+
+        // Buscar alumno
+        function buscarAlumno() {
+            const nombre = document.getElementById('searchName').value.toLowerCase();
+            const plan = document.getElementById('searchPlan').value;
+            const alumnos = JSON.parse(localStorage.getItem('alumnos')) || [];
+
+            const filtrados = alumnos.filter(a => {
+                const coincidNombre = a.nombre.toLowerCase().includes(nombre);
+                const coincidPlan = plan === '' || a.plan === plan;
+                return coincidNombre && coincidPlan;
+            });
+
+            const container = document.getElementById('alumnosContainer');
+            
+            if (filtrados.length === 0) {
+                container.innerHTML = `
+                    <div class="no-students" style="grid-column: span 100%;">
+                        <h3>❌ No se encontraron alumnos</h3>
+                        <p>Intenta con otro nombre o plan.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtrados.forEach(alumno => crearCardAlumno(alumno, container));
+        }
+
+        // Mostrar/ocultar contraseña
+        function mostrarContrasena(id, password) {
+            const passElement = document.getElementById('pass-' + id);
+            if (passElement.textContent.includes('•')) {
+                passElement.textContent = password;
+                passElement.style.letterSpacing = 'normal';
+            } else {
+                passElement.textContent = '•'.repeat(password.length);
+                passElement.style.letterSpacing = '2px';
+            }
+        }
+
+        // Copiar al portapapeles
+        function copiarAlPortapapeles(texto, elementId) {
+            navigator.clipboard.writeText(texto).then(() => {
+                const btn = event.target;
+                btn.textContent = '✅';
+                setTimeout(() => {
+                    btn.textContent = '📋';
+                }, 2000);
+            });
+        }
+
+        // Cargar alumnos al abrir la página
+        document.addEventListener('DOMContentLoaded', cargarAlumnos);
+    </script>
+</body>
+</html>
